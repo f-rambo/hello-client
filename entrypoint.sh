@@ -44,7 +44,7 @@ while true; do
   ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   echo "=== ${ts} begin"
   call direct  http://hello-copilot:8080/healthz
-  call mesh    --header "Host: hello-copilot-mesh" http://hello-copilot-mesh:80/healthz
+  call mesh    --header "Host: hello-copilot-mesh.local" http://hello-copilot-mesh:80/healthz
   call gateway --header "Host: ${GATEWAY_HOST}" http://cilium-gateway-default/healthz
   printf '%s\n' "${ts} direct+mesh+gateway calls done" > /www/last
   sleep "$INTERVAL"
